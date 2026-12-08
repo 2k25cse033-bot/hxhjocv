@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TSI INFO TECH PRIVATE LIMITED</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@700;800&family=Instrument+Sans:wght@400;600&family=Material+Symbols+Outlined:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0f294a;
+      --blue: #006398;
+      --blue-dark: #00507e;
+      --teal: #0d9488;
+      --teal-dark: #00524b;
+      --teal-soft: #ccfbf1;
+      --sky: #d5e3ff;
+      --sky-soft: #e7f2ff;
+      --text: #1b1b1e;
+      --muted: #44474e;
+      --border: #c4c6cf;
+      --surface: #f4f6f9;
+      --error: #ba1a1a;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Instrument Sans', system-ui, sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .icon {
+      font-family: 'Material Symbols Outlined';
+      font-weight: 700;
+      font-size: 24px;
+      line-height: 1;
+      display: inline-block;
+      user-select: none;
+    }
+    h1, h2, h3, h4 { font-family: 'Mulish', system-ui, sans-serif; }
+
+    /* ---------- Layout ---------- */
+    .container { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+    .section-title { font-size: 36px; font-weight: 700; letter-spacing: -0.5px; line-height: 44px; color: var(--navy); }
+    .section-sub { font-size: 15px; line-height: 24px; color: var(--muted); max-width: 672px; }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 24px; border-radius: 8px; font-weight: 600; font-size: 15px;
+      letter-spacing: 0.1px; cursor: pointer; border: 1px solid transparent;
+      transition: background 0.2s, transform 0.2s, opacity 0.2s; font-family: inherit;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--blue); color: var(--white); }
+    .btn-primary:hover { background: var(--blue-dark); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    .btn-ghost { background: rgba(255,255,255,0.1); color: var(--white); border-color: rgba(255,255,255,0.3); padding: 15px 25px; }
+    .btn-ghost:hover { background: rgba(255,255,255,0.18); }
+    .btn-accent { background: var(--teal); color: var(--white); }
+    .btn-accent:hover { background: var(--teal-dark); }
+
+    /* ---------- Header ---------- */
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      background: var(--white); border-bottom: 1px solid var(--border);
+    }
+    .header-inner { height: 80px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 40px; height: 40px; border-radius: 8px; background: var(--navy);
+      display: flex; align-items: center; justify-content: center; color: var(--white);
+    }
+    .brand-name { display: block; font-family: 'Mulish', sans-serif; font-weight: 700; font-size: 16px; letter-spacing: -0.4px; color: var(--navy); }
+    .brand-sub { display: block; font-size: 12px; font-weight: 600; letter-spacing: 0.3px; color: var(--muted); }
+    .nav { display: flex; gap: 32px; }
+    .nav a { font-weight: 600; font-size: 15px; padding: 4px; border-radius: 8px; color: var(--text); }
+    .nav a:hover { color: var(--blue); }
+    .header-cta { padding: 12px 24px; }
+    .menu-toggle { display: none; background: none; border: none; cursor: pointer; color: var(--navy); }
+
+    /* ---------- Hero ---------- */
+    .hero { background: var(--navy); color: var(--white); padding: 96px 0; }
+    .hero-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 48px; align-items: center; }
+    .hero-copy { grid-column: 1 / span 7; display: flex; flex-direction: column; gap: 24px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px; align-self: flex-start;
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 9999px; padding: 7px 13px; font-size: 12px; font-weight: 600; letter-spacing: 0.3px;
+    }
+    .badge-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); }
+    .hero h1 { font-weight: 800; font-size: 48px; line-height: 56px; letter-spacing: -0.75px; }
+    .hero p.lead { font-size: 18px; line-height: 28px; color: var(--sky); max-width: 779px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; padding-top: 8px; }
+    .hero-visual {
+      grid-column: 8 / span 5; background: var(--navy); border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 16px; overflow: hidden; aspect-ratio: 4 / 3;
+    }
+    .hero-visual svg { width: 100%; height: 100%; display: block; }
+
+    /* ---------- About ---------- */
+    .about { padding: 80px 0; background: var(--white); }
+    .about-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 48px; }
+    .about-main { grid-column: 1 / span 7; display: flex; flex-direction: column; gap: 20px; }
+    .about-main h2 { font-weight: 700; font-size: 36px; line-height: 44px; letter-spacing: -0.5px; color: var(--navy); }
+    .about-main p { font-size: 18px; line-height: 28px; color: var(--muted); }
+    .mission {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 25px; display: flex; gap: 12px; align-items: flex-start;
+    }
+    .mission .icon { color: #006a61; }
+    .mission-label { font-size: 13px; font-weight: 600; color: #006a61; letter-spacing: 0.2px; }
+    .mission-quote { font-size: 16px; font-weight: 600; color: var(--navy); line-height: 24px; }
+    .about-side { grid-column: 8 / span 5; display: flex; flex-direction: column; gap: 16px; }
+    .article {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 21px; display: flex; gap: 16px; align-items: flex-start;
+    }
+    .article-icon { width: 44px; height: 44px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .article h3 { font-weight: 700; font-size: 20px; line-height: 28px; color: var(--navy); margin-bottom: 4px; }
+    .article p { font-size: 15px; line-height: 24px; color: var(--muted); }
+
+    /* ---------- Services ---------- */
+    .services { padding: 81px 0; background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .services-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 40px; }
+    .services-head .head-text { display: flex; flex-direction: column; gap: 12px; max-width: 672px; }
+    .service-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .card {
+      background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 25px;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .card-head { display: flex; align-items: center; gap: 16px; }
+    .card-icon { width: 48px; height: 48px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .card h3 { font-weight: 700; font-size: 16px; line-height: 24px; color: var(--navy); }
+    .card.lg h3 { font-size: 20px; line-height: 28px; }
+    .card p { font-size: 15px; line-height: 24px; color: var(--muted); }
+
+    /* ---------- Team ---------- */
+    .team { padding: 80px 0; background: var(--white); }
+    .team-head { display: flex; flex-direction: column; gap: 12px; max-width: 672px; margin-bottom: 40px; }
+    .team-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    .member { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 25px; display: flex; flex-direction: column; gap: 16px; }
+    .member-top { display: flex; align-items: center; gap: 16px; }
+    .avatar {
+      width: 56px; height: 56px; border-radius: 50%; background: var(--navy); color: var(--white);
+      display: flex; align-items: center; justify-content: center; font-family: 'Mulish', sans-serif; font-weight: 700; font-size: 20px; flex-shrink: 0;
+    }
+    .member h3 { font-weight: 700; font-size: 20px; line-height: 28px; color: var(--navy); }
+    .role { font-size: 13px; font-weight: 600; color: var(--blue); letter-spacing: 0.2px; }
+    .member p { font-size: 15px; line-height: 24px; color: var(--muted); }
+
+    /* ---------- Customer details form ---------- */
+    .inquiry { padding: 81px 0; background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .inquiry-wrap { max-width: 896px; margin: 0 auto; padding: 0 32px; display: flex; flex-direction: column; gap: 32px; }
+    .inquiry-head { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+    .inquiry-head .section-title { text-align: center; }
+    .inquiry-head p { font-size: 18px; line-height: 28px; color: var(--muted); max-width: 672px; }
+    .form-card { background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 41px; }
+    .form-top {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      border-bottom: 1px solid var(--border); padding-bottom: 17px; margin-bottom: 24px; flex-wrap: wrap;
+    }
+    .form-top h3 { font-weight: 700; font-size: 16px; color: var(--navy); }
+    .form-top span { font-size: 13px; color: var(--muted); }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .form-grid .full { grid-column: 1 / -1; }
+    .form-grid .third { grid-column: span 1; }
+    .sub-heading { grid-column: 1 / -1; font-size: 13px; font-weight: 700; color: var(--blue); letter-spacing: 0.3px; text-transform: uppercase; margin-top: 8px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 13px; font-weight: 600; color: var(--navy); letter-spacing: 0.2px; }
+    .field label .req { color: var(--error); }
+    .field input, .field select, .field textarea {
+      font-family: 'Instrument Sans', sans-serif; font-size: 15px; color: var(--text);
+      background: var(--white); border: 1px solid var(--border); border-radius: 8px;
+      padding: 13px 15px; outline: none; width: 100%; transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .field input::placeholder, .field textarea::placeholder { color: #74777f; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0,99,152,0.15); }
+    .field select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 20px) 55%, calc(100% - 15px) 55%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 36px; }
+    .field textarea { resize: vertical; min-height: 80px; }
+    .field input.invalid, .field select.invalid { border-color: var(--error); }
+    .field .err-msg { font-size: 12px; color: var(--error); display: none; }
+    .field.has-error .err-msg { display: block; }
+    .form-actions { display: flex; flex-direction: column; gap: 16px; margin-top: 28px; }
+    .status { display: none; padding: 12px 16px; border-radius: 8px; font-size: 15px; font-weight: 600; }
+    .status.show { display: block; }
+    .status.error { background: #ffdad6; color: var(--error); }
+
+    /* Success state */
+    .success-state { display: none; text-align: center; flex-direction: column; align-items: center; gap: 16px; padding: 24px 0; }
+    .success-state.show { display: flex; }
+    .success-icon { width: 72px; height: 72px; border-radius: 50%; background: var(--teal-soft); color: var(--teal-dark); display: flex; align-items: center; justify-content: center; }
+    .success-state h3 { font-size: 24px; color: var(--navy); }
+    .success-state p { font-size: 16px; color: var(--muted); max-width: 480px; }
+
+    /* ---------- Contact ---------- */
+    .contact { padding: 80px 0; background: var(--white); }
+    .contact-head { display: flex; flex-direction: column; gap: 12px; max-width: 672px; margin-bottom: 40px; }
+    .contact-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; }
+    .contact-info {
+      grid-column: 1 / span 5; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 33px; display: flex; flex-direction: column; gap: 24px;
+    }
+    .contact-info h3 { font-weight: 700; font-size: 20px; color: var(--navy); }
+    .contact-row { display: flex; gap: 16px; align-items: flex-start; }
+    .contact-row .ico {
+      width: 40px; height: 40px; border-radius: 8px; background: var(--white); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center; color: var(--blue); flex-shrink: 0;
+    }
+    .contact-row .label { font-size: 13px; font-weight: 600; color: var(--navy); letter-spacing: 0.2px; }
+    .contact-row .value { font-size: 15px; color: var(--muted); }
+    .social { border-top: 1px solid var(--border); padding-top: 25px; display: flex; flex-direction: column; gap: 12px; }
+    .social h4 { font-size: 13px; font-weight: 600; color: var(--navy); letter-spacing: 0.2px; }
+    .social-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .social-link {
+      background: var(--white); border: 1px solid var(--border); border-radius: 8px; height: 44px;
+      display: flex; align-items: center; gap: 10px; padding: 13px; font-size: 13px; font-weight: 600; color: var(--navy);
+    }
+    .social-note { font-size: 13px; color: var(--muted); }
+    .map-placeholder {
+      grid-column: 6 / span 7; background: var(--surface); border: 1px dashed var(--border); border-radius: 12px;
+      min-height: 320px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 40px; text-align: center;
+    }
+    .map-placeholder .ico {
+      width: 56px; height: 56px; border-radius: 50%; background: var(--sky-soft);
+      display: flex; align-items: center; justify-content: center; color: var(--blue);
+    }
+    .map-placeholder h3 { font-size: 16px; font-weight: 700; color: var(--navy); }
+    .map-placeholder p { font-size: 15px; color: var(--muted); }
+
+    /* ---------- Footer ---------- */
+    footer { background: var(--navy); color: var(--sky); padding: 56px 0 32px; }
+    .footer-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px; padding-bottom: 41px; border-bottom: 1px solid rgba(255,255,255,0.15); }
+    .footer-brand { grid-column: 1 / span 5; display: flex; flex-direction: column; gap: 16px; }
+    .footer-brand .row { display: flex; align-items: center; gap: 12px; }
+    .footer-logo { width: 36px; height: 36px; border-radius: 8px; background: #0284c7; display: flex; align-items: center; justify-content: center; color: var(--white); }
+    .footer-brand strong { font-family: 'Mulish', sans-serif; font-weight: 700; font-size: 16px; color: var(--white); }
+    .footer-brand p { font-size: 15px; line-height: 24px; max-width: 448px; }
+    .footer-col { display: flex; flex-direction: column; gap: 12px; }
+    .footer-col h4 { font-size: 15px; font-weight: 600; color: var(--white); letter-spacing: 0.1px; }
+    .footer-col a, .footer-col p { font-size: 15px; line-height: 24px; color: var(--sky); }
+    .footer-col a:hover { color: var(--white); }
+    .footer-links-col { grid-column: 6 / span 3; }
+    .footer-contact-col { grid-column: 9 / span 4; }
+    .footer-social { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px; }
+    .footer-social a { font-size: 12px; font-weight: 600; letter-spacing: 0.3px; text-decoration: underline; color: var(--sky); }
+    .copyright { padding-top: 24px; font-size: 13px; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1024px) {
+      .nav { gap: 20px; }
+      .hero-copy, .hero-visual, .about-main, .about-side, .contact-info, .map-placeholder { grid-column: 1 / -1; }
+      .hero h1 { font-size: 40px; line-height: 48px; }
+      .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .footer-brand, .footer-links-col, .footer-contact-col { grid-column: 1 / -1; }
+    }
+    @media (max-width: 768px) {
+      .container { padding: 0 20px; }
+      .nav, .header-cta { display: none; }
+      .menu-toggle { display: block; }
+      .site-header.open .nav {
+        display: flex; flex-direction: column; position: absolute; top: 80px; left: 0; right: 0;
+        background: var(--white); padding: 16px 20px; border-bottom: 1px solid var(--border); gap: 4px;
+      }
+      .hero { padding: 64px 0; }
+      .hero h1 { font-size: 34px; line-height: 42px; }
+      .section-title, .about-main h2 { font-size: 28px; line-height: 36px; }
+      .service-grid, .team-grid, .social-grid, .form-grid { grid-template-columns: 1fr; }
+      .form-card { padding: 24px; }
+      .inquiry-wrap { padding: 0 20px; }
+      .services-head .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============ Header ============ -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark"><span class="icon" style="font-size:20px">hub</span></span>
+        <span>
+          <span class="brand-name">TSI INFO TECH</span>
+          <span class="brand-sub">PRIVATE LIMITED</span>
+        </span>
+      </a>
+      <nav class="nav">
+        <a href="#top">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#leadership">Leadership</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="#inquiry" class="btn btn-primary header-cta">Get in Touch</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+        <span class="icon">menu</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ 1. Hero ============ -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="badge"><span class="badge-dot"></span>TSI INFO TECH PRIVATE LIMITED</span>
+          <h1>Technology That Moves<br />Your Business Forward</h1>
+          <p class="lead">TSI INFO TECH PRIVATE LIMITED builds useful digital products and provides dependable technology services for businesses—helping teams streamline operations, serve customers reliably, and grow with confidence.</p>
+          <div class="hero-actions">
+            <a href="#services" class="btn btn-primary">Explore Our Services <span class="icon" style="font-size:16px">arrow_forward</span></a>
+            <a href="#contact" class="btn btn-ghost">Contact Us</a>
+            <a href="https://payments.cashfree.com/forms/getaudit" target="_blank" rel="noopener" class="btn btn-accent">Free Audit for ₹1 <span class="icon" style="font-size:16px">arrow_forward</span></a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-label="Abstract geometric technology network visual">
+          <svg viewBox="0 0 480 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#0284c7" stop-opacity="0.9"/>
+                <stop offset="1" stop-color="#0d9488" stop-opacity="0.6"/>
+              </linearGradient>
+            </defs>
+            <rect width="480" height="360" fill="#0f294a"/>
+            <g stroke="rgba(213,227,255,0.25)" stroke-width="1" fill="none">
+              <path d="M60 80 L180 140 L300 90 L420 160"/>
+              <path d="M60 260 L180 200 L300 250 L420 190"/>
+              <path d="M180 140 L180 200 M300 90 L300 250"/>
+              <path d="M120 40 L180 140 L240 300"/>
+            </g>
+            <g fill="#d5e3ff">
+              <circle cx="60" cy="80" r="6"/><circle cx="180" cy="140" r="8" fill="#0d9488"/>
+              <circle cx="300" cy="90" r="6"/><circle cx="420" cy="160" r="6"/>
+              <circle cx="60" cy="260" r="6"/><circle cx="300" cy="250" r="6"/>
+              <circle cx="420" cy="190" r="6"/>
+            </g>
+            <rect x="250" y="210" width="170" height="110" rx="12" fill="url(#g1)" opacity="0.85"/>
+            <rect x="262" y="226" width="146" height="10" rx="5" fill="rgba(255,255,255,0.7)"/>
+            <rect x="262" y="246" width="110" height="8" rx="4" fill="rgba(255,255,255,0.45)"/>
+            <rect x="262" y="264" width="130" height="8" rx="4" fill="rgba(255,255,255,0.45)"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 2. About ============ -->
+    <section class="about" id="about">
+      <div class="container about-grid">
+        <div class="about-main">
+          <h2>About TSI INFO TECH</h2>
+          <p>TSI INFO TECH PRIVATE LIMITED partners with businesses to solve practical operational challenges through custom software, web and mobile applications, and dependable IT services. We focus on clear communication, structured engineering, and systems that teams can rely on every day.</p>
+          <div class="mission">
+            <span class="icon">verified</span>
+            <div>
+              <div class="mission-label">Our Mission</div>
+              <div class="mission-quote">“Our goal is to make technology practical, reliable, and valuable for every client.”</div>
+            </div>
+          </div>
+        </div>
+        <div class="about-side">
+          <div class="article">
+            <div class="article-icon" style="background:#e7f2ff"><span class="icon" style="font-size:20px;color:#006398">handshake</span></div>
+            <div>
+              <h3>Client-focused delivery</h3>
+              <p>Projects shaped around your business goals, workflows, and clear milestones.</p>
+            </div>
+          </div>
+          <div class="article">
+            <div class="article-icon" style="background:#ccfbf1"><span class="icon" style="font-size:20px;color:#006a61">build</span></div>
+            <div>
+              <h3>Practical solutions</h3>
+              <p>Purpose-built software and applications designed for usability and stability.</p>
+            </div>
+          </div>
+          <div class="article">
+            <div class="article-icon" style="background:#d5e3ff"><span class="icon" style="font-size:20px;color:#001b3b">support_agent</span></div>
+            <div>
+              <h3>End-to-end support</h3>
+              <p>Guidance from initial planning and development through ongoing maintenance.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3. Services ============ -->
+    <section class="services" id="services">
+      <div class="container">
+        <div class="services-head">
+          <div class="head-text">
+            <h2 class="section-title">Our Services</h2>
+            <p class="section-sub">Focused technology capabilities designed to help businesses build, run, and maintain dependable digital systems.</p>
+          </div>
+          <a href="#inquiry" class="btn btn-primary">Discuss Your Project <span class="icon" style="font-size:16px">arrow_forward</span></a>
+        </div>
+        <div class="service-grid">
+          <article class="card lg">
+            <div class="card-head">
+              <div class="card-icon" style="background:#e7f2ff"><span class="icon" style="color:#006398">language</span></div>
+              <h3>Web Application Development</h3>
+            </div>
+            <p>Custom web apps designed around business needs, usability, and growth.</p>
+          </article>
+          <article class="card lg">
+            <div class="card-head">
+              <div class="card-icon" style="background:#ccfbf1"><span class="icon" style="color:#006a61">smartphone</span></div>
+              <h3>Mobile Application Development</h3>
+            </div>
+            <p>User-friendly mobile app experiences for business workflows and customer engagement.</p>
+          </article>
+          <article class="card lg">
+            <div class="card-head" style="flex-direction:column;align-items:flex-start">
+              <div class="card-icon" style="background:#d5e3ff"><span class="icon" style="color:#001b3b">terminal</span></div>
+              <h3>Software Services</h3>
+            </div>
+            <p>Tailored software solutions, development, maintenance, and improvements.</p>
+          </article>
+          <article class="card lg">
+            <div class="card-head" style="flex-direction:column;align-items:flex-start">
+              <div class="card-icon" style="background:#e7f2ff"><span class="icon" style="color:#006398">dns</span></div>
+              <h3>IT Services</h3>
+            </div>
+            <p>Technology support and IT solutions that help businesses work smoothly.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4. Leadership & Team ============ -->
+    <section class="team" id="leadership">
+      <div class="container">
+        <div class="team-head">
+          <h2 class="section-title">Meet Our Leadership &amp; Team</h2>
+          <p class="section-sub">The leadership and engineering specialists guiding projects and supporting our clients.</p>
+        </div>
+        <div class="team-grid">
+          <article class="member">
+            <div class="member-top">
+              <div class="avatar">N</div>
+              <div>
+                <h3>Niranjan</h3>
+                <div class="role">CEO</div>
+              </div>
+            </div>
+            <p>Guides the company’s direction and supports a clear, client-focused approach to technology projects.</p>
+          </article>
+          <article class="member">
+            <div class="member-top">
+              <div class="avatar">D</div>
+              <div>
+                <h3>Dayabari</h3>
+                <div class="role">Senior Developer &amp; Team Leader</div>
+              </div>
+            </div>
+            <p>Leads development work and helps the team deliver organized, practical software solutions.</p>
+          </article>
+          <article class="member">
+            <div class="member-top">
+              <div class="avatar">DP</div>
+              <div>
+                <h3>Deepika PS</h3>
+                <div class="role">Backend Developer</div>
+              </div>
+            </div>
+            <p>Works on the server-side foundations that help applications run reliably and handle data effectively.</p>
+          </article>
+          <article class="member">
+            <div class="member-top">
+              <div class="avatar">A</div>
+              <div>
+                <h3>Abdul</h3>
+                <div class="role">Frontend Developer</div>
+              </div>
+            </div>
+            <p>Builds clear, responsive user interfaces that make digital products easy to use.</p>
+          </article>
+          <article class="member">
+            <div class="member-top">
+              <div class="avatar">J</div>
+              <div>
+                <h3>Jayasuriya</h3>
+                <div class="role">HR Department</div>
+              </div>
+            </div>
+            <p>Supports people operations and helps foster a collaborative, welcoming workplace.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 5. Customer Details Form ============ -->
+    <section class="inquiry" id="inquiry">
+      <div class="inquiry-wrap">
+        <div class="inquiry-head">
+          <h2 class="section-title">Tell Us About Your Project</h2>
+          <p>Share a few details and our team can understand what you’re looking for.</p>
+        </div>
+
+        <div class="form-card">
+          <!-- Form state -->
+          <form id="inquiryForm" novalidate>
+            <div class="form-top">
+              <h3>Customer &amp; Project Details</h3>
+              <span>Fields marked * are required</span>
+            </div>
+
+            <div class="form-grid">
+              <div class="field" id="field-name">
+                <label for="name">Name <span class="req">*</span></label>
+                <input type="text" id="name" name="name" placeholder="e.g., Karthik Rajan" autocomplete="name" />
+                <span class="err-msg">Please enter your name.</span>
+              </div>
+
+              <div class="field" id="field-email">
+                <label for="email">Email ID <span class="req">*</span></label>
+                <input type="email" id="email" name="email" placeholder="e.g., name@yourcompany.com" autocomplete="email" />
+                <span class="err-msg">Please enter a valid email address.</span>
+              </div>
+
+              <div class="field" id="field-phone">
+                <label for="phone">Contact Number <span class="req">*</span></label>
+                <input type="tel" id="phone" name="phone" placeholder="e.g., +91 98765 43210" autocomplete="tel" />
+                <span class="err-msg">Please enter a contact number.</span>
+              </div>
+
+              <div class="field" id="field-projectType">
+                <label for="projectType">Domain / Project Type <span class="req">*</span></label>
+                <select id="projectType" name="projectType">
+                  <option value="">Select one project type</option>
+                  <option value="Business Website">Business Website</option>
+                  <option value="E-commerce Website">E-commerce Website</option>
+                  <option value="Billing Software">Billing Software</option>
+                </select>
+                <span class="err-msg">Please select a project type.</span>
+              </div>
+
+              <div class="field full" id="field-address">
+                <label for="address">Address <span class="req">*</span></label>
+                <input type="text" id="address" name="address" placeholder="Street address, building, or office suite" autocomplete="street-address" />
+                <span class="err-msg">Please enter your address.</span>
+              </div>
+
+              <div class="field" id="field-city">
+                <label for="city">City <span class="req">*</span></label>
+                <input type="text" id="city" name="city" placeholder="e.g., Chennai" autocomplete="address-level2" />
+                <span class="err-msg">Please enter your city.</span>
+              </div>
+
+              <div class="field" id="field-state">
+                <label for="state">State <span class="req">*</span></label>
+                <input type="text" id="state" name="state" placeholder="e.g., Tamil Nadu" autocomplete="address-level1" />
+                <span class="err-msg">Please enter your state.</span>
+              </div>
+
+              <div class="field" id="field-pincode">
+                <label for="pincode">Pincode <span class="req">*</span></label>
+                <input type="text" id="pincode" name="pincode" inputmode="numeric" maxlength="6" placeholder="e.g., 600001" autocomplete="postal-code" />
+                <span class="err-msg">Please enter a valid 6-digit pincode.</span>
+              </div>
+
+              <div class="sub-heading">Project Duration</div>
+
+              <div class="field" id="field-startDate">
+                <label for="startDate">Starting Date <span class="req">*</span></label>
+                <input type="date" id="startDate" name="startDate" />
+                <span class="err-msg">Please select a starting date.</span>
+              </div>
+
+              <div class="field" id="field-endDate">
+                <label for="endDate">Ending Date <span class="req">*</span></label>
+                <input type="date" id="endDate" name="endDate" />
+                <span class="err-msg">Please select an ending date on or after the start date.</span>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <div class="status" id="status" role="status"></div>
+              <button type="submit" class="btn btn-primary" id="submitBtn" style="align-self:flex-start">
+                Submit Inquiry <span class="icon" style="font-size:16px">send</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Success state -->
+          <div class="success-state" id="successState" role="status">
+            <div class="success-icon"><span class="icon" style="font-size:36px">check</span></div>
+            <h3>Thank you!</h3>
+            <p>Your project details have been received. Our team will get in touch with you soon.</p>
+            <button type="button" class="btn btn-primary" id="newInquiryBtn">Submit another inquiry</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 6. Contact ============ -->
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="contact-head">
+          <h2 class="section-title">Contact Us</h2>
+          <p class="section-sub">Reach out to TSI INFO TECH PRIVATE LIMITED using the official company contact details and social channels below.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info">
+            <h3>Official Contact Details</h3>
+            <div class="contact-row">
+              <div class="ico"><span class="icon" style="font-size:16px">location_on</span></div>
+              <div>
+                <div class="label">Office Address</div>
+                <div class="value">Add official company address</div>
+              </div>
+            </div>
+            <div class="contact-row">
+              <div class="ico"><span class="icon" style="font-size:16px">mail</span></div>
+              <div>
+                <div class="label">Email Address</div>
+                <div class="value">Add company email</div>
+              </div>
+            </div>
+            <div class="contact-row">
+              <div class="ico"><span class="icon" style="font-size:16px">call</span></div>
+              <div>
+                <div class="label">Phone Number</div>
+                <div class="value">Add company phone number</div>
+              </div>
+            </div>
+
+            <div class="social">
+              <h4>Social Channels</h4>
+              <div class="social-grid">
+                <a href="#" class="social-link"><span class="icon" style="font-size:16px">work</span>LinkedIn</a>
+                <a href="#" class="social-link"><span class="icon" style="font-size:16px">photo_camera</span>Instagram</a>
+                <a href="#" class="social-link"><span class="icon" style="font-size:16px">thumb_up</span>Facebook</a>
+                <a href="#" class="social-link"><span class="icon" style="font-size:16px">play_circle</span>YouTube</a>
+              </div>
+              <p class="social-note">Official social media profile links to be added.</p>
+            </div>
+          </div>
+
+          <div class="map-placeholder">
+            <div class="ico"><span class="icon">map</span></div>
+            <div>
+              <h3>Company location to be added.</h3>
+              <p>Interactive map and office directions will appear here once the official company address is configured.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ 7. Footer ============ -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="row">
+            <div class="footer-logo"><span class="icon" style="font-size:16px">hub</span></div>
+            <strong>TSI INFO TECH PRIVATE LIMITED</strong>
+          </div>
+          <p>Building practical digital products, web and mobile applications, and dependable IT services for businesses.</p>
+        </div>
+        <div class="footer-col footer-links-col">
+          <h4>Quick Links</h4>
+          <a href="#top">Home</a>
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#leadership">Leadership</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="footer-col footer-contact-col">
+          <h4>Contact &amp; Social</h4>
+          <p>Address: Add official company address</p>
+          <p>Email: Add company email</p>
+          <p>Phone: Add company phone number</p>
+          <div class="footer-social">
+            <a href="#">LinkedIn</a>
+            <a href="#">Instagram</a>
+            <a href="#">Facebook</a>
+            <a href="#">YouTube</a>
+          </div>
+        </div>
+      </div>
+      <div class="copyright">© TSI INFO TECH PRIVATE LIMITED. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    // ---- Apps Script endpoint (deployed web app URL) ----
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwchmNoqNbfc7bg_y8EhA1ml9hHagjCTVE3ZkvFhMPXaSQtJhAF4iDzNcsujolzjdRe/exec";
+
+    // ---- Mobile menu ----
+    const header = document.getElementById("siteHeader");
+    document.getElementById("menuToggle").addEventListener("click", () => {
+      header.classList.toggle("open");
+    });
+    document.querySelectorAll(".nav a").forEach(a => {
+      a.addEventListener("click", () => header.classList.remove("open"));
+    });
+
+    // ---- Form elements ----
+    const form = document.getElementById("inquiryForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const statusBox = document.getElementById("status");
+    const successState = document.getElementById("successState");
+    const newInquiryBtn = document.getElementById("newInquiryBtn");
+
+    const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const PINCODE_RE = /^\d{6}$/;
+
+    const FIELDS = ["name", "email", "phone", "projectType", "address", "city", "state", "pincode", "startDate", "endDate"];
+
+    function getValues() {
+      const values = {};
+      FIELDS.forEach(id => {
+        values[id] = document.getElementById(id).value.trim();
+      });
+      return values;
+    }
+
+    function clearErrors() {
+      FIELDS.forEach(id => {
+        document.getElementById("field-" + id).classList.remove("has-error");
+        document.getElementById(id).classList.remove("invalid");
+      });
+      statusBox.className = "status";
+      statusBox.textContent = "";
+    }
+
+    function markError(id) {
+      document.getElementById("field-" + id).classList.add("has-error");
+      document.getElementById(id).classList.add("invalid");
+    }
+
+    function validate(v) {
+      clearErrors();
+      let ok = true;
+
+      if (!v.name) { markError("name"); ok = false; }
+      if (!EMAIL_RE.test(v.email)) { markError("email"); ok = false; }
+      if (!v.phone) { markError("phone"); ok = false; }
+      if (!v.projectType) { markError("projectType"); ok = false; }
+      if (!v.address) { markError("address"); ok = false; }
+      if (!v.city) { markError("city"); ok = false; }
+      if (!v.state) { markError("state"); ok = false; }
+      if (!PINCODE_RE.test(v.pincode)) { markError("pincode"); ok = false; }
+      if (!v.startDate) { markError("startDate"); ok = false; }
+      if (!v.endDate || (v.startDate && v.endDate < v.startDate)) { markError("endDate"); ok = false; }
+
+      if (!ok) {
+        statusBox.className = "status error show";
+        statusBox.textContent = "Please fill in the required fields correctly.";
+      }
+      return ok;
+    }
+
+    function showSuccess() {
+      form.style.display = "none";
+      successState.classList.add("show");
+      form.reset();
+      submitBtn.disabled = false;
+    }
+
+    function showError() {
+      statusBox.className = "status error show";
+      statusBox.textContent = "Something went wrong while submitting. Please try again.";
+      submitBtn.disabled = false;
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const values = getValues();
+      if (!validate(values)) return;
+
+      submitBtn.disabled = true;
+      const url = SCRIPT_URL + "?" + new URLSearchParams({
+        name: values.name,
+        email: values.email,
+        phone: values.phone,
+        address: values.address,
+        city: values.city,
+        state: values.state,
+        pincode: values.pincode,
+        startDate: values.startDate,
+        endDate: values.endDate,
+        projectType: values.projectType
+      });
+
+      fetch(url, { method: "GET", mode: "no-cors" })
+        .then(() => showSuccess())
+        .catch(() => showError());
+    });
+
+    newInquiryBtn.addEventListener("click", () => {
+      successState.classList.remove("show");
+      form.style.display = "";
+      clearErrors();
+    });
+  </script>
+</body>
+</html>
